@@ -33,3 +33,27 @@ Feature: CLI enforcement
     When I run the CLI check command against both feature branch ranges
     Then the command exits with code 1
     And the reported violation count is 2
+
+  Scenario: checking with --all inspects every ref, not only HEAD
+    Given a git repository with AI co-author commits on two feature branches
+    When I run the CLI check command in that repository with "--all"
+    Then the command exits with code 1
+    And the reported violation count is 2
+
+  Scenario: checking with a branch pattern and --not keeps git's argument order
+    Given a git repository with AI co-author commits on two feature branches
+    When I run the CLI check command in that repository with "--branches=feature-a* --not main"
+    Then the command exits with code 1
+    And the reported violation count is 1
+
+  Scenario: checking with an unknown option fails instead of checking HEAD
+    Given a git repository with AI co-author commits on two feature branches
+    When I run the CLI check command in that repository with "--alll"
+    Then the command exits with code 1
+    And stderr contains "Unknown option --alll"
+
+  Scenario: dry-running a fix honours a revision option instead of rewriting every ref
+    Given a git repository with AI co-author commits on two feature branches
+    When I run the CLI fix command in that repository with dry-run and "--branches=feature-a*"
+    Then the command exits with code 0
+    And stdout contains "Gommage would rewrite 1 commit(s)."

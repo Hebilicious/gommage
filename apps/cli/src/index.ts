@@ -32,33 +32,36 @@ import {
   updateMergeSettings,
   updatePullRequest,
 } from "./github.js";
+import { getRevisionArgs } from "./revisions.js";
+
+const checkArgs = {
+  cwd: {
+    type: "string",
+    description: "Working directory used for git and config discovery.",
+  },
+  config: {
+    type: "string",
+    description: "Explicit path to a .gommage.yml file.",
+  },
+  "message-file": {
+    type: "string",
+    description: "Commit message file to validate instead of a git range.",
+  },
+  output: {
+    type: "string",
+    default: "text",
+    description: "Output format: text or json.",
+  },
+} as const;
 
 const checkCommand = defineCommand({
   meta: {
     name: "check",
     description:
-      "Check commit history or a commit message file for authorship policy violations. Pass one or more revisions or ranges as positional arguments to override .gommage.yml scope.range.",
+      "Check commit history or a commit message file for authorship policy violations. Pass one or more revisions, ranges, or git revision options (--all, --branches, --tags, --remotes, --glob, --exclude, --not, --reflog) as positional arguments to override .gommage.yml scope.range.",
   },
-  args: {
-    cwd: {
-      type: "string",
-      description: "Working directory used for git and config discovery.",
-    },
-    config: {
-      type: "string",
-      description: "Explicit path to a .gommage.yml file.",
-    },
-    "message-file": {
-      type: "string",
-      description: "Commit message file to validate instead of a git range.",
-    },
-    output: {
-      type: "string",
-      default: "text",
-      description: "Output format: text or json.",
-    },
-  },
-  async run({ args }) {
+  args: checkArgs,
+  async run({ args, rawArgs }) {
     const result = args["message-file"]
       ? checkMessageFile({
           cwd: args.cwd,
@@ -68,7 +71,7 @@ const checkCommand = defineCommand({
       : checkGitRange({
           cwd: args.cwd,
           configPath: args.config,
-          range: getPositionals(args),
+          range: getRevisionArgs(rawArgs, checkArgs, "check"),
         });
 
     printResult(result, args.output);
@@ -166,52 +169,54 @@ const installCommand = defineCommand({
   },
 });
 
+const fixArgs = {
+  repo: {
+    type: "string",
+    description: "Repository root whose history should be rewritten.",
+  },
+  config: {
+    type: "string",
+    description: "Explicit path to a .gommage.yml file.",
+  },
+  range: {
+    type: "string",
+    description:
+      "Git revision range or selector to rewrite. Pass several as positional arguments. Defaults to .gommage.yml scope.range, then --all.",
+  },
+  "dry-run": {
+    type: "boolean",
+    description: "Print the rewrite plan without changing git history.",
+  },
+  "author-name": {
+    type: "string",
+    description: "Replacement author name for commits whose author identity must be rewritten.",
+  },
+  "author-email": {
+    type: "string",
+    description: "Replacement author email for commits whose author identity must be rewritten.",
+  },
+  "gpg-sign": {
+    type: "boolean",
+    description: "GPG-sign every rewritten commit using the default or --gpg-key signing key.",
+  },
+  "gpg-key": {
+    type: "string",
+    description: "Key id used for --gpg-sign. Defaults to the configured signing key.",
+  },
+} as const;
+
 const fixCommand = defineCommand({
   meta: {
     name: "fix",
     description: "Rewrite commit history to remove policy-violating metadata and message lines.",
   },
-  args: {
-    repo: {
-      type: "string",
-      description: "Repository root whose history should be rewritten.",
-    },
-    config: {
-      type: "string",
-      description: "Explicit path to a .gommage.yml file.",
-    },
-    range: {
-      type: "string",
-      description:
-        "Git revision range or selector to rewrite. Pass several as positional arguments. Defaults to .gommage.yml scope.range, then --all.",
-    },
-    "dry-run": {
-      type: "boolean",
-      description: "Print the rewrite plan without changing git history.",
-    },
-    "author-name": {
-      type: "string",
-      description: "Replacement author name for commits whose author identity must be rewritten.",
-    },
-    "author-email": {
-      type: "string",
-      description: "Replacement author email for commits whose author identity must be rewritten.",
-    },
-    "gpg-sign": {
-      type: "boolean",
-      description: "GPG-sign every rewritten commit using the default or --gpg-key signing key.",
-    },
-    "gpg-key": {
-      type: "string",
-      description: "Key id used for --gpg-sign. Defaults to the configured signing key.",
-    },
-  },
-  async run({ args }) {
+  args: fixArgs,
+  async run({ args, rawArgs }) {
     const cwd = resolve(args.repo ?? process.cwd());
     const rewriteOptions = {
       cwd,
       configPath: args.config,
-      range: getPositionals(args) ?? args.range,
+      range: getRevisionArgs(rawArgs, fixArgs, "fix") ?? args.range,
       replacementAuthorName: args["author-name"],
       replacementAuthorEmail: args["author-email"],
       gpgSign: args["gpg-key"] ?? Boolean(args["gpg-sign"]),
