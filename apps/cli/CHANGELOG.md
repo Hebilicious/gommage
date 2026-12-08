@@ -1,5 +1,12 @@
 # @gommage/cli
 
+## 0.1.2
+
+### Patch Changes
+
+- Updated dependencies [cb47755]
+  - @gommage/core@0.1.1
+
 ## 0.1.1
 
 ### Patch Changes
