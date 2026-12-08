@@ -1,5 +1,11 @@
 # @gommage/cli
 
+## 0.1.1
+
+### Patch Changes
+
+- 699a50f: `gommage check --all` now checks every ref instead of silently checking `HEAD`. Git revision options (`--all`, `--branches`, `--tags`, `--remotes`, `--glob`, `--exclude`, `--not`, `--reflog`) are passed to git for `check` and `fix`, and unknown options fail instead of being dropped.
+
 ## 0.1.0
 
 ### Minor Changes
