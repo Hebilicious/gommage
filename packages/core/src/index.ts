@@ -861,21 +861,6 @@ function planCommitRewrite(
     changes.push("replace author identity");
   }
 
-  // A rewritten commit is committed by whoever runs the rewrite, matching what
-  // `git rebase` and `git commit --amend` do. Without a replacement identity the
-  // original committer is preserved rather than replaced by the author.
-  const originalCommitterName = commit.committerName ?? commit.authorName;
-  const originalCommitterEmail = commit.committerEmail ?? commit.authorEmail;
-  const sanitizedCommitterName = replacementIdentity?.name ?? originalCommitterName;
-  const sanitizedCommitterEmail = replacementIdentity?.email ?? originalCommitterEmail;
-
-  if (
-    sanitizedCommitterName !== originalCommitterName ||
-    sanitizedCommitterEmail !== originalCommitterEmail
-  ) {
-    changes.push("replace committer identity");
-  }
-
   removeSingleAuthorTrailers(
     lineEntries,
     keptCoAuthorIndexes,
@@ -899,11 +884,26 @@ function planCommitRewrite(
   if (
     sanitizedMessage === commit.message &&
     sanitizedAuthorName === commit.authorName &&
-    sanitizedAuthorEmail === commit.authorEmail &&
-    sanitizedCommitterName === originalCommitterName &&
-    sanitizedCommitterEmail === originalCommitterEmail
+    sanitizedAuthorEmail === commit.authorEmail
   ) {
     return null;
+  }
+
+  // A rewritten commit is committed by whoever runs the rewrite, matching what
+  // `git rebase` and `git commit --amend` do. Without a replacement identity the
+  // original committer is preserved rather than replaced by the author. The
+  // committer is a consequence of a rewrite, never a reason for one: a commit
+  // whose only difference is its committer is left untouched.
+  const originalCommitterName = commit.committerName ?? commit.authorName;
+  const originalCommitterEmail = commit.committerEmail ?? commit.authorEmail;
+  const sanitizedCommitterName = replacementIdentity?.name ?? originalCommitterName;
+  const sanitizedCommitterEmail = replacementIdentity?.email ?? originalCommitterEmail;
+
+  if (
+    sanitizedCommitterName !== originalCommitterName ||
+    sanitizedCommitterEmail !== originalCommitterEmail
+  ) {
+    changes.push("replace committer identity");
   }
 
   return {
