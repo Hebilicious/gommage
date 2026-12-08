@@ -35,7 +35,7 @@ jobs:
         run: moon run :build :test :lint :typecheck :format-check
       - name: Create release pull request
         id: changesets
-        uses: changesets/action@v1.8.0
+        uses: changesets/action@v2.1.2
         with:
           title: "release: version packages"
           commit: "release: version packages"
