@@ -399,6 +399,29 @@ describe("@gommage/core", () => {
   );
 
   it(
+    "leaves a commit alone when its committer is the only difference",
+    () => {
+      const dir = createGitRepo();
+
+      commitInRepo(dir, "feat: plain human commit", "Alice Example", "alice@example.com", {
+        name: "GitHub",
+        email: "noreply@github.com",
+      });
+      const before = readIdentity(dir, "HEAD", "%H");
+
+      const plan = planHistoryRewrite({ cwd: dir, range: "HEAD" });
+
+      expect(plan.commits).toEqual([]);
+
+      rewriteGitHistory({ cwd: dir, range: "HEAD" });
+
+      expect(readIdentity(dir, "HEAD", "%H")).toBe(before);
+      expect(readIdentity(dir, "HEAD", "%cn")).toBe("GitHub");
+    },
+    GIT_INTEGRATION_TIMEOUT_MS,
+  );
+
+  it(
     "keeps the original committer when no replacement identity is configured",
     () => {
       const dir = createGitRepo();
