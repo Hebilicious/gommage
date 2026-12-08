@@ -105,6 +105,49 @@ When(
   },
 );
 
+When(
+  "I run the CLI check command in that repository with {string}",
+  function (this: GommageWorld, extraArgs: string) {
+    this.lastCommand = spawnSync(
+      "node",
+      [
+        cliEntrypoint,
+        "check",
+        "--cwd",
+        this.currentRepoDir ?? "",
+        "--output",
+        "json",
+        ...extraArgs.split(" "),
+      ],
+      {
+        cwd: workspaceRoot,
+        encoding: "utf8",
+      },
+    );
+  },
+);
+
+When(
+  "I run the CLI fix command in that repository with dry-run and {string}",
+  function (this: GommageWorld, extraArgs: string) {
+    this.lastCommand = spawnSync(
+      "node",
+      [
+        cliEntrypoint,
+        "fix",
+        "--repo",
+        this.currentRepoDir ?? "",
+        "--dry-run",
+        ...extraArgs.split(" "),
+      ],
+      {
+        cwd: workspaceRoot,
+        encoding: "utf8",
+      },
+    );
+  },
+);
+
 Then("the reported violation count is {int}", function (this: GommageWorld, expected: number) {
   assert.ok(this.lastCommand, "Expected a command to have been executed.");
   const result = JSON.parse(this.lastCommand.stdout) as { violationCount: number };

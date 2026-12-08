@@ -18,11 +18,12 @@ gommage check "origin/main..HEAD" "origin/bartering..HEAD"
 gommage check --message-file .git/COMMIT_EDITMSG --output json
 ```
 
-Pass more than one revision to union several ranges in a single run. Any argument starting with `-`, such as `--all` or `--branches=branch/*`, needs a `--` separator so it is treated as a revision rather than a flag:
+Pass more than one revision to union several ranges in a single run. The git revision options `--all`, `--branches`, `--tags`, `--remotes`, `--glob`, `--exclude`, `--not` and `--reflog` are passed to git as revisions. Any other unknown option is rejected rather than ignored; pass it after a `--` separator to hand it to git:
 
 ```bash
-gommage check -- --all
-gommage check -- "--branches=branch/*"
+gommage check --all
+gommage check "--branches=branch/*" --not main
+gommage check -- --since=2.weeks
 ```
 
 ## `gommage hook`
