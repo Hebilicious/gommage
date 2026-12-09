@@ -2,6 +2,6 @@
   "name": "@gommage/release",
   "version": "0.0.0",
   "private": true,
-  "description": "Changesets release orchestration for Gommage.",
+  "description": "Kazix release orchestration for Gommage.",
   "type": "module"
 }

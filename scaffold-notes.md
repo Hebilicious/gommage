@@ -14,7 +14,7 @@
 - Package builds are handled by `tsdown`.
 - The website is built with VitePress from `website/`.
 - Acceptance coverage is written in Gherkin under each app's `tests/bdd` directory, with shared world/helpers in `packages/bdd-utils` and app-local TypeScript step files beside each feature.
-- Changesets is configured for versioning and release workflow automation.
+- Kazix is configured for versioning and release workflow automation.
 - Lefthook is configured to run moon-backed formatting, linting, and typechecking on pre-commit.
 - The CLI now includes `gommage fix` with a concrete dry-run preview and history rewrite flow.
 - `scope.range` accepts a list, and the CLI and Action accept several revisions, so one run can union multiple branch ranges.

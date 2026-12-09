@@ -1,7 +1,13 @@
-proto = "0.62.3"
+proto = "0.64.0"
 node = "26.10.0"
 pnpm = "12.6.0"
 moon = "2.5.5"
+kazix = "0.1.1"
+pkl = "0.33.1"
+
+[plugins.tools]
+kazix = "https://raw.githubusercontent.com/Hebilicious/kazix/main/proto/kazix.toml"
+pkl = "https://raw.githubusercontent.com/milesj/proto-plugins/refs/heads/master/pkl.toml"
 
 [settings]
 auto-install = true

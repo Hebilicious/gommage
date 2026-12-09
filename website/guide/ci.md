@@ -93,16 +93,17 @@ If a pull request with attribution has already been merged, rewriting the base b
 
 One further distinction: none of this is exposed to search engines in a private repository. A private repository's commit and pull request pages are only reachable by collaborators, so the indexing concern applies to public repositories.
 
-## Changesets
+## Releases (Kazix)
 
-Versioning and release metadata are managed through Changesets. Create a release note with:
+Versioning and release metadata are managed with Kazix (`kazix.pkl` and `.kazix/config.json`). Record a pending release note with:
 
 ```bash
-moon run release:changeset -- --empty
+moon run release:note -- --name my-change --bump core:patch
 ```
 
-Version packages with:
+Inspect pending notes and the next release plan with:
 
 ```bash
-moon run release:version
+moon run release:pending
+moon run release:plan
 ```

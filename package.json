@@ -5,7 +5,6 @@
   "description": "CI-first authorship policy tooling for keeping AI co-authors out of git history.",
   "type": "module",
   "devDependencies": {
-    "@changesets/cli": "catalog:",
     "@cucumber/cucumber": "catalog:",
     "@types/node": "catalog:",
     "citty": "catalog:",

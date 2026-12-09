@@ -1,71 +1,52 @@
 $schema: "https://moonrepo.dev/schemas/project.json"
 
-language: "javascript"
+language: "unknown"
 layer: "tool"
 tags:
   - "release"
-  - "changesets"
+  - "kazix"
 
 tasks:
-  changeset:
-    command: "changeset"
+  note:
+    command: "kazix"
+    args: ["notes", "add"]
     options:
       runFromWorkspaceRoot: true
-    inputs:
-      - "/.changeset/**/*"
-      - "/package.json"
-      - "/pnpm-workspace.yaml"
-      - "/packages/**/*"
-      - "/apps/**/*"
-      - "/website/**/*"
-      - "package.json"
-      - "moon.yml"
+      cache: false
+      runInCI: false
 
-  status:
-    command: "changeset"
-    args: ["status"]
+  pending:
+    command: "kazix"
+    args: ["notes", "pending"]
     options:
       runFromWorkspaceRoot: true
-    inputs:
-      - "/.changeset/**/*"
-      - "/package.json"
-      - "/pnpm-workspace.yaml"
-      - "/packages/**/*"
-      - "/apps/**/*"
-      - "/website/**/*"
+      cache: false
+      runInCI: false
 
-  version:
-    command: "changeset"
-    args: ["version"]
+  plan:
+    command: "kazix"
+    args: ["release", "plan"]
     options:
       runFromWorkspaceRoot: true
-    inputs:
-      - "/.changeset/**/*"
-      - "/package.json"
-      - "/pnpm-workspace.yaml"
-      - "/packages/**/*"
-      - "/apps/**/*"
-      - "/website/**/*"
+      cache: false
+      runInCI: false
 
-  publish:
-    command: "changeset"
-    args: ["publish"]
+  check:
+    command: "kazix"
+    args: ["branch", "check"]
     options:
       runFromWorkspaceRoot: true
-    deps:
-      - "core:build"
-      - "cli:build"
-      - "github-action:build"
-      - "github-app:build"
-      - "cli:test"
-      - "github-action:test"
-      - "github-app:test"
-      - "pre-commit:test"
-      - "shell:test"
+      cache: false
+      runInCI: false
+
+  versions-check:
+    command: "kazix"
+    args: ["versions", "check"]
+    options:
+      runFromWorkspaceRoot: true
+      cache: false
     inputs:
-      - "/.changeset/**/*"
-      - "/package.json"
-      - "/pnpm-workspace.yaml"
-      - "/packages/**/*"
-      - "/apps/**/*"
-      - "/website/**/*"
+      - "/kazix.pkl"
+      - "/.kazix/config.json"
+      - "/packages/core/package.json"
+      - "/apps/cli/package.json"
