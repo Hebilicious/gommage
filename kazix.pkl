@@ -1,0 +1,45 @@
+amends "package://pkg.pkl-lang.org/github.com/Hebilicious/kazix/kazix@0.1.1#/Kazix.pkl"
+
+base = "origin/main"
+
+packages {
+  ["core"] = module.npmPackage("packages/core")
+  ["cli"] = (module.npmPackage("apps/cli")) {
+    dependsOn { "core" }
+  }
+  ["tooling"] = module.toolingPackage(new Listing {
+    ".agents/**"
+    ".claude/**"
+    ".github/**"
+    ".moon/**"
+    ".zed/**"
+    "packages/bdd-utils/**"
+    "apps/github-action/**"
+    "apps/github-app/**"
+    "apps/pre-commit/**"
+    "apps/shell/**"
+    "tools/**"
+    "website/**"
+    "*.md"
+    "*.json"
+    "*.yaml"
+    "*.yml"
+    ".gitignore"
+    ".gommage.yml"
+    ".oxfmtrc.json"
+    ".prototools"
+  })
+}
+
+release {
+  mode = "deterministic"
+}
+
+app {
+  enabled = true
+  webhookReleasePr = false
+  oidcToken = true
+  allowedWorkflows {
+    ".github/workflows/release.yml"
+  }
+}
