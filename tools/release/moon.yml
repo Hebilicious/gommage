@@ -47,6 +47,5 @@ tasks:
       cache: false
     inputs:
       - "/kazix.pkl"
-      - "/.kazix/config.json"
       - "/packages/core/package.json"
       - "/apps/cli/package.json"
