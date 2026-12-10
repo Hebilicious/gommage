@@ -95,7 +95,7 @@ One further distinction: none of this is exposed to search engines in a private 
 
 ## Releases (Kazix)
 
-Versioning and release metadata are managed with Kazix (`kazix.pkl` and `.kazix/config.json`). Record a pending release note with:
+Versioning and release metadata are managed with Kazix (`kazix.pkl`). Record a pending release note with:
 
 ```bash
 moon run release:note -- --name my-change --bump core:patch
