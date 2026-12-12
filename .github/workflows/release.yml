@@ -20,10 +20,10 @@ jobs:
     outputs:
       has_pending: ${{ steps.kazix.outputs.has_pending }}
     steps:
-      - uses: actions/checkout@v6.0.2
+      - uses: actions/checkout@v6.1.0
         with:
           fetch-depth: 0
-      - uses: moonrepo/setup-toolchain@v0.6.4
+      - uses: moonrepo/setup-toolchain@v0.6.5
         with:
           auto-install: true
       - name: Install dependencies
@@ -48,9 +48,9 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - uses: actions/checkout@v6.0.2
+      - uses: actions/checkout@v6.1.0
 
-      - uses: moonrepo/setup-toolchain@v0.6.4
+      - uses: moonrepo/setup-toolchain@v0.6.5
         with:
           auto-install: true
 
@@ -107,9 +107,9 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - uses: actions/checkout@v6.0.2
+      - uses: actions/checkout@v6.1.0
 
-      - uses: moonrepo/setup-toolchain@v0.6.4
+      - uses: moonrepo/setup-toolchain@v0.6.5
         with:
           auto-install: true
 
