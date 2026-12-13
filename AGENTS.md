@@ -7,3 +7,5 @@
 - Use `oxlint` for linting and `oxfmt` for formatting.
 - Put shared Cucumber support code under `packages/bdd-utils`; put app-owned Gherkin feature files under each app's `tests/bdd` directory.
 - Keep generated outputs such as `dist`, VitePress build output, and moon cache out of source control.
+
+For maintenance, issue triage, PRs, modernization and releases, read the [Nestor skill](.agents/skills/nestor/SKILL.md).
