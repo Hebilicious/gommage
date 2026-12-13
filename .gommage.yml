@@ -2,8 +2,6 @@ version: 1
 
 rules:
   no-ai-coauthor: true
-  max-authors: 1
-  allow-human-coauthors: false
   blocked-patterns:
     - "Generated with"
     - "🤖"

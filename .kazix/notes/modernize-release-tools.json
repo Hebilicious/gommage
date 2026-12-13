@@ -1,0 +1,7 @@
+{
+  "summary": "Upgrade Kazix to 0.4.0 and allow human co-author credit in this repository.",
+  "kind": "internal",
+  "changes": {
+    "tooling": "patch"
+  }
+}

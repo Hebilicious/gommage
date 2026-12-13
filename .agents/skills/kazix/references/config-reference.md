@@ -7,7 +7,7 @@ Kazix evaluates `kazix.pkl` natively in pure Rust and WebAssembly with no extern
 Amend the canonical schema package (or `"kazix:/Kazix.pkl"` for bundled resolution):
 
 ```pkl
-amends "package://pkg.pkl-lang.org/github.com/Hebilicious/kazix/kazix@0.2.0#/Kazix.pkl"
+amends "package://pkg.pkl-lang.org/github.com/Hebilicious/kazix/kazix@0.4.0#/Kazix.pkl"
 ```
 
 ## Package presets
@@ -38,6 +38,10 @@ Package matching runs in declaration order, so place narrower or `tooling` packa
 | `TomlVersionFile` | `path`, `table`, `key` | `Cargo.toml` (`table = "package"`) |
 | `CargoLockVersionFile` | `path`, `` `package` `` | `Cargo.lock` |
 | `PatternVersionFile` | `path`, `pattern` (must contain `(?<version>...)`) | Version constants in source files |
+
+## Publication
+
+Set `release.publish` to `none` (versions and notes), `tag` (create only the ref), `draft` or `release` (default). Packages and tagged groups can override `publish` independently. Replace legacy `draft = true` with `publish = "draft"` before adding a repository policy. Untagged groups publish nothing. Tagged groups need combined PRs. Only fixed groups can replace package tags. Keep a tag publisher for tag-derived versions and commit cutoffs.
 
 ## Top-level blocks
 
