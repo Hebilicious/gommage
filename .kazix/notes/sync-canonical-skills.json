@@ -1,0 +1,7 @@
+{
+  "summary": "Synchronize the canonical repository skills and agent guide.",
+  "kind": "internal",
+  "changes": {
+    "tooling": "patch"
+  }
+}
