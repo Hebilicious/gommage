@@ -1,5 +1,5 @@
 {
-  "summary": "Upgrade Kazix to 0.4.0 and allow human co-author credit in this repository.",
+  "summary": "Upgrade the Kazix CLI, schema and release workflow to 0.4.0.",
   "kind": "internal",
   "changes": {
     "tooling": "patch"
