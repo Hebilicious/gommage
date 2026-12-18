@@ -5,11 +5,11 @@
 Build the action package and point workflows at the action directory or a published release.
 
 ```yaml
-- uses: actions/checkout@v6.0.2
+- uses: actions/checkout@v7.0.1
   with:
     fetch-depth: 0
 
-- uses: moonrepo/setup-toolchain@v0.6.4
+- uses: moonrepo/setup-toolchain@v0.6.5
   with:
     auto-install: true
 
@@ -50,7 +50,7 @@ jobs:
   repair:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6.0.2
+      - uses: actions/checkout@v7.0.1
         with:
           ref: ${{ github.head_ref }}
           fetch-depth: 0
@@ -98,12 +98,13 @@ One further distinction: none of this is exposed to search engines in a private 
 Versioning and release metadata are managed with Kazix (`kazix.pkl`). Record a pending release note with:
 
 ```bash
-moon run release:note -- --name my-change --bump core:patch
+moon run release:note -- --kind fix --name my-change --summary "Describe the change." --changes core:patch
 ```
 
-Inspect pending notes and the next release plan with:
+Inspect pending notes, validate branch notes, and preview the next release plan with:
 
 ```bash
 moon run release:pending
+moon run release:check release:versions-check
 moon run release:plan
 ```

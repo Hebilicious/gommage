@@ -10,6 +10,7 @@ tasks:
     command: "vitepress"
     args: ["build", "."]
     inputs:
+      - "$VITEPRESS_BASE"
       - ".vitepress/**/*"
       - "**/*.md"
       - "package.json"
@@ -22,6 +23,7 @@ tasks:
     args: ["dev", ".", "--host", "0.0.0.0"]
     preset: "server"
     inputs:
+      - "$VITEPRESS_BASE"
       - ".vitepress/**/*"
       - "**/*.md"
       - "package.json"

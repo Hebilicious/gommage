@@ -4,11 +4,9 @@ javascript:
   packageManager: "pnpm"
   inferTasksFromScripts: false
 
-node:
-  version: "26.10.0"
+node: {}
 
-pnpm:
-  version: "12.6.0"
+pnpm: {}
 
 typescript:
   syncProjectReferences: false
