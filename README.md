@@ -162,7 +162,7 @@ jobs:
   authorship:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6.0.2
+      - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
 
@@ -214,7 +214,7 @@ The shell checker catches common AI co-author trailers and generated-with badges
 
 ### More Docs
 
-The full documentation website lives in [website](website).
+Read the published documentation at [hebilicious.github.io/gommage](https://hebilicious.github.io/gommage/) or browse its source in [website](website).
 
 ## Contributors
 
@@ -246,7 +246,8 @@ Before pushing changes, run the same verification used for review:
 
 ```bash
 moon run :build :test :lint :typecheck :format-check
-moon run release:status
+moon run release:check release:versions-check
+moon run release:plan
 ```
 
 Contributor notes:

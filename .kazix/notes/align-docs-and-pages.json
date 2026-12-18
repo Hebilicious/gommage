@@ -1,0 +1,7 @@
+{
+  "summary": "Align Moon toolchains, Kazix release docs, and GitHub Pages docs deployment.",
+  "kind": "internal",
+  "changes": {
+    "tooling": "patch"
+  }
+}

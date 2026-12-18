@@ -1,6 +1,7 @@
 import { defineConfig } from "vitepress";
 
 export default defineConfig({
+  base: process.env.VITEPRESS_BASE ?? "/",
   title: "Gommage",
   description: "CI-first authorship policy tooling for keeping AI co-authors out of git history.",
   cleanUrls: true,

@@ -9,7 +9,7 @@ tags:
 tasks:
   note:
     command: "kazix"
-    args: ["notes", "add"]
+    args: ["note", "add"]
     options:
       runFromWorkspaceRoot: true
       cache: false
