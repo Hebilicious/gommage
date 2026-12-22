@@ -16,7 +16,7 @@ catalog:
   lefthook: "^2.3.3"
   oxfmt: "^0.83.0"
   oxlint: "^1.98.0"
-  tsdown: "^0.23.10"
+  tsdown: "^0.23.11"
   typescript: "^7.1.2"
   vitepress: "^1.6.4"
   vitest: "^5.1.2"
