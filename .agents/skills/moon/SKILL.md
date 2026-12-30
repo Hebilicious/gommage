@@ -56,7 +56,7 @@ moon project-graph         # Visualize dependencies
 
 ```yaml
 # .moon/workspace.yml
-$schema: "https://moonrepo.dev/schemas/workspace.json"
+$schema: "https://titon.dev/schemas/workspace.json"
 
 projects:
   - "apps/*"
@@ -76,7 +76,7 @@ pipeline:
 
 ```yaml
 # moon.yml
-$schema: "https://moonrepo.dev/schemas/project.json"
+$schema: "https://titon.dev/schemas/project.json"
 
 language: "typescript"
 layer: "application" # v2: 'type' renamed to 'layer'
@@ -187,7 +187,9 @@ tasks:
       persistent: true # Long-running process
       retryCount: 2 # Retry on failure
       timeout: 300 # Seconds
-      mutex: "resource" # Exclusive lock
+      lock:
+        type: "mutex"
+        name: "resource" # Exclusive lock
       priority: "high" # critical, high, normal, low
 ```
 
@@ -205,7 +207,7 @@ inputs:
 
 ```yaml
 # .moon/toolchains.yml (v2: plural)
-$schema: "https://moonrepo.dev/schemas/toolchains.json"
+$schema: "https://titon.dev/schemas/toolchains.json"
 
 # JavaScript ecosystem (v2: required for node/bun/deno)
 javascript:
@@ -257,13 +259,13 @@ python:
   with:
     fetch-depth: 0 # Required for affected detection
 
-- uses: moonrepo/setup-toolchain@v0
+- uses: titon/setup-toolchain@v0
   with:
     auto-install: true
 
 - run: moon ci :build :test
 
-- uses: moonrepo/run-report-action@v1
+- uses: titon/run-report-action@v1
   if: success() || failure()
   with:
     access-token: ${{ secrets.GITHUB_TOKEN }}

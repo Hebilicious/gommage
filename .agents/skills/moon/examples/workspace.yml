@@ -1,5 +1,5 @@
 # .moon/workspace.yml - Complete example (v2 format)
-$schema: 'https://moonrepo.dev/schemas/workspace.json'
+$schema: 'https://titon.dev/schemas/workspace.json'
 
 # Project discovery
 projects:

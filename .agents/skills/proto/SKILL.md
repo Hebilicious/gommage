@@ -18,10 +18,10 @@ proto is a next-generation version manager for multiple programming languages. I
 
 ```bash
 # Linux, macOS, WSL
-bash <(curl -fsSL https://moonrepo.dev/install/proto.sh)
+bash <(curl -fsSL https://titon.dev/install/proto.sh)
 
-# Specific version, non-interactive
-bash <(curl -fsSL https://moonrepo.dev/install/proto.sh) 1.2.3 --yes
+# Non-interactive
+bash <(curl -fsSL https://titon.dev/install/proto.sh) --yes
 ```
 
 ### Shell Setup
@@ -330,7 +330,7 @@ moon = "1.31.0"
 
 ```yaml
 # GitHub Actions
-- uses: moonrepo/setup-toolchain@v0
+- uses: titon/setup-toolchain@v0
   with:
     auto-install: true
 ```

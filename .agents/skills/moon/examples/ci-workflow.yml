@@ -29,7 +29,7 @@ jobs:
           fetch-depth: 0  # Required for affected detection
 
       - name: Setup Toolchain
-        uses: moonrepo/setup-toolchain@v0
+        uses: titon/setup-toolchain@v0
         with:
           auto-install: true
 
@@ -37,7 +37,7 @@ jobs:
         run: moon ci --job ${{ matrix.shard }} --job-total 4
 
       - name: Report Results
-        uses: moonrepo/run-report-action@v1
+        uses: titon/run-report-action@v1
         if: success() || failure()
         with:
           access-token: ${{ secrets.GITHUB_TOKEN }}
@@ -63,7 +63,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: moonrepo/setup-toolchain@v0
+      - uses: titon/setup-toolchain@v0
         with:
           auto-install: true
       - run: moon ci :build
@@ -75,7 +75,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: moonrepo/setup-toolchain@v0
+      - uses: titon/setup-toolchain@v0
         with:
           auto-install: true
       - run: moon ci :lint :format
@@ -88,7 +88,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: moonrepo/setup-toolchain@v0
+      - uses: titon/setup-toolchain@v0
         with:
           auto-install: true
       - run: moon ci :test
@@ -127,13 +127,13 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
 
-      - uses: moonrepo/setup-toolchain@v0
+      - uses: titon/setup-toolchain@v0
         with:
           auto-install: true
 
       - run: moon ci
 
-      - uses: moonrepo/run-report-action@v1
+      - uses: titon/run-report-action@v1
         if: success() || failure()
         with:
           access-token: ${{ secrets.GITHUB_TOKEN }}
@@ -162,7 +162,7 @@ jobs:
           check-cache: always
           pkg-manager: yarn-berry
       - run: |
-          curl -fsSL https://moonrepo.dev/install/proto.sh | bash
+          curl -fsSL https://titon.dev/install/proto.sh | bash
           export PATH="$HOME/.proto/bin:$PATH"
           moon ci --job $CIRCLE_NODE_INDEX --job-total $CIRCLE_NODE_TOTAL
 
@@ -180,7 +180,7 @@ steps:
   - label: 'CI'
     parallelism: 10
     commands:
-      - curl -fsSL https://moonrepo.dev/install/proto.sh | bash
+      - curl -fsSL https://titon.dev/install/proto.sh | bash
       - export PATH="$HOME/.proto/bin:$PATH"
       - proto install
       - moon ci --job $$BUILDKITE_PARALLEL_JOB --job-total $$BUILDKITE_PARALLEL_JOB_COUNT

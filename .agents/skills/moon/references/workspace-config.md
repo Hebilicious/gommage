@@ -5,7 +5,7 @@ Complete reference for `.moon/workspace.yml` configuration.
 ## Schema
 
 ```yaml
-$schema: "https://moonrepo.dev/schemas/workspace.json"
+$schema: "https://titon.dev/schemas/workspace.json"
 ```
 
 ## Projects
@@ -233,7 +233,7 @@ telemetry: true # Enable usage telemetry
 ## Complete Example
 
 ```yaml
-$schema: "https://moonrepo.dev/schemas/workspace.json"
+$schema: "https://titon.dev/schemas/workspace.json"
 
 projects:
   - "apps/*"
