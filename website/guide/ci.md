@@ -9,7 +9,7 @@ Build the action package and point workflows at the action directory or a publis
   with:
     fetch-depth: 0
 
-- uses: moonrepo/setup-toolchain@v0.6.5
+- uses: titon/setup-toolchain@c4aa12fe097d6e6170213db1e7dbe63ab1e23955 # v0.6.6
   with:
     auto-install: true
 

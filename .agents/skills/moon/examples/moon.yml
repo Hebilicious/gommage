@@ -1,5 +1,5 @@
 # moon.yml - Complete project configuration example
-$schema: 'https://moonrepo.dev/schemas/project.json'
+$schema: 'https://titon.dev/schemas/project.json'
 
 # Project classification
 language: 'typescript'
@@ -175,4 +175,6 @@ tasks:
       - '~:e2e'
     options:
       runInCI: 'only'
-      mutex: 'deployment'
+      lock:
+        type: 'mutex'
+        name: 'deployment'

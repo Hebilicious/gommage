@@ -16,7 +16,7 @@ Complete reference for task configuration in moon.yml and .moon/tasks.yml.
 
 ```yaml
 # .moon/tasks/node.yml
-$schema: "https://moonrepo.dev/schemas/tasks.json"
+$schema: "https://titon.dev/schemas/tasks.json"
 
 # External configuration to extend
 extends: "https://raw.githubusercontent.com/org/repo/main/.moon/tasks/base.yml"
